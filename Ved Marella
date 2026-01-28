@@ -1,0 +1,57 @@
+import turtle
+import time
+
+# --- Screen Setup ---
+wn = turtle.Screen()
+wn.title("Simple Race")
+wn.bgcolor("grey")
+wn.setup(width=600, height=600)
+wn.tracer(0)
+
+# --- Track (Simple Boundary) ---
+track = turtle.Turtle()
+track.speed(0)
+track.color("white")
+track.penup()
+track.goto(-200, 200)
+track.pendown()
+for _ in range(4):
+    track.forward(400)
+    track.right(90)
+track.hideturtle()
+
+# --- Player Car ---
+car = turtle.Turtle()
+car.shape("square")
+car.color("blue")
+car.penup()
+car.goto(0, -150)
+car.setheading(90)
+car.shapesize(stretch_wid=1, stretch_len=2)
+
+# --- Movement Functions ---
+def turn_left():
+    car.left(30)
+
+def turn_right():
+    car.right(30)
+
+# --- Keyboard Binding ---
+wn.listen()
+wn.onkeypress(turn_left, "Left")
+wn.onkeypress(turn_right, "Right")
+
+# --- Main Game Loop ---
+game_on = True
+while game_on:
+    wn.update()
+    car.forward(2)
+
+    # Collision detection with walls
+    if car.xcor() > 190 or car.xcor() < -190 or car.ycor() > 190 or car.ycor() < -190:
+        car.color("red")
+        game_on = False
+
+    time.sleep(0.01)
+
+wn.exitonclick()
